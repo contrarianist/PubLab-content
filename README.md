@@ -15,7 +15,7 @@
 نیازمندی‌ها: **Node.js 20+**
 
 ```bash
-git clone https://github.com/contrarianist/PubLab-content.git
+git clone https://github.com/aref-asadi/PubLab-content.git
 cd PubLab-content
 npm install
 ```
