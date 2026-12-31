@@ -15,9 +15,9 @@ To eliminate supply-chain and malware risks, agents and contributors must ONLY u
 - **Path:** `.agents/skills/persian-book-reels/SKILL.md`
 - **Risk level:** Zero (pure Markdown instructions, no executable code).
 
-## 3. Official Media Packages (When Needed)
+## 3. Official Media & Font Packages
+- `@fontsource/vazirmatn` — Official self-hosted Vazirmatn Persian font package (offline-safe, zero runtime external requests).
 - `@remotion/captions` — Official word-level captioning primitives.
-- `@remotion/google-fonts` — Official type-safe font loader (used for `Vazirmatn`).
 - `@remotion/install-whisper-cpp` — Official local Whisper integration (optional Phase 2).
 
 ## Prohibited

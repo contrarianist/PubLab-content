@@ -7,7 +7,7 @@
    ```bash
    npm run render -- data/<book-slug>/<chapter-slug>.json
    ```
-3. **RTL-First Persian Typography:** All compositions set `dir="rtl"` and use `Vazirmatn` (bundled via `@remotion/google-fonts/Vazirmatn`) with clean line-height, safe margins for Instagram UI overlays (top/bottom/right action buttons), and high-contrast palettes.
+3. **RTL-First Offline Persian Typography:** All compositions set `dir="rtl"` and bundle `Vazirmatn` locally via `@fontsource/vazirmatn` (zero runtime dependency on external `fonts.gstatic.com` network fetches), with safe margins for Instagram UI overlays (top/bottom/right action buttons) and high-contrast palettes.
 4. **Security by Minimalism:** Zero third-party shell-script skills. Only official Remotion packages + pure-Markdown internal skills.
 
 ---
