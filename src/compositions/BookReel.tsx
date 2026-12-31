@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AbsoluteFill,
   Audio,
+  continueRender,
+  delayRender,
   interpolate,
   Sequence,
   spring,
@@ -9,13 +11,13 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { loadFont } from '@remotion/google-fonts/Vazirmatn';
+import '@fontsource/vazirmatn/400.css';
+import '@fontsource/vazirmatn/600.css';
+import '@fontsource/vazirmatn/700.css';
+import '@fontsource/vazirmatn/800.css';
 import { ContentScene, ReelData } from '../types';
 
-const { fontFamily } = loadFont('normal', {
-  weights: ['400', '600', '700', '800'],
-  subsets: ['arabic', 'latin'],
-});
+const FONT_FAMILY = "'Vazirmatn', Tahoma, sans-serif";
 
 const SlideWrapper: React.FC<{
   children: React.ReactNode;
@@ -36,7 +38,7 @@ const SlideWrapper: React.FC<{
       style={{
         backgroundColor: theme.background,
         color: theme.text,
-        fontFamily,
+        fontFamily: FONT_FAMILY,
         direction: 'rtl',
         paddingTop: 220,
         paddingBottom: 360,
@@ -143,6 +145,19 @@ const SceneCard: React.FC<{
 };
 
 export const BookReel: React.FC<ReelData> = (data) => {
+  const [fontHandle] = useState(() => delayRender('Loading local Vazirmatn fonts'));
+
+  useEffect(() => {
+    Promise.all([
+      document.fonts.load('400 32px Vazirmatn'),
+      document.fonts.load('600 32px Vazirmatn'),
+      document.fonts.load('700 32px Vazirmatn'),
+      document.fonts.load('800 32px Vazirmatn'),
+    ])
+      .catch(() => undefined)
+      .finally(() => continueRender(fontHandle));
+  }, [fontHandle]);
+
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
 
@@ -160,7 +175,7 @@ export const BookReel: React.FC<ReelData> = (data) => {
   const progressPct = Math.min(100, (frame / Math.max(1, durationInFrames)) * 100);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: data.theme.background, fontFamily }}>
+    <AbsoluteFill style={{ backgroundColor: data.theme.background, fontFamily: FONT_FAMILY }}>
       {data.audioPath ? <Audio src={staticFile(data.audioPath)} /> : null}
 
       {/* Top Book Header */}
