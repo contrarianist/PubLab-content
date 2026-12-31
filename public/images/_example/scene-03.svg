@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="cbg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="60%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#cbg)"/>
+  <!-- Compass / Contrarian Truth -->
+  <g transform="translate(540, 580)">
+    <circle r="240" fill="none" stroke="#F59E0B" stroke-width="5" opacity="0.5"/>
+    <circle r="170" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="10 10" opacity="0.4"/>
+    <polygon points="0,-190 34,0 0,36 -34,0" fill="#F59E0B"/>
+    <polygon points="0,190 26,0 0,-30 -26,0" fill="#475569"/>
+    <circle r="18" fill="#FEF3C7"/>
+  </g>
+</svg>

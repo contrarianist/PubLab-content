@@ -14,26 +14,36 @@
     "muted": "#CBD5E1"
   },
   "fps": 30,
+  "voice": "fa-IR-FaridNeural",
   "hook": {
     "headline": "چرا کپی کردن از برندگان، شما را برنده نمی‌کند؟",
     "subheadline": "مهم‌ترین پرسش پیتر تیل در ابتدای کتاب از صفر به یک",
-    "durationSec": 4
+    "durationSec": 4.5,
+    "image": "images/_example/hook.svg",
+    "imagePrompt": "Minimalist dark editorial illustration of a glowing golden vertical beam breaking upward from a dark grid, 9:16 vertical, high contrast, no text",
+    "narration": "چرا کپی کردن از برندگان، شما را برنده نمی‌کند؟ این مهم‌ترین پرسش پیتر تیل در ابتدای کتاب از صفر به یک است."
   },
   "scenes": [
     {
       "type": "insight",
       "tag": "پیشرفت افقی در برابر عمودی",
       "title": "کپی کردن آسان است، خلق کردن سخت",
-      "body": "حرکت از ۱ به N یعنی تکرار چیزهایی که از قبل جواب داده‌اند. اما حرکت از ۰ به ۱ یعنی ساختن چیزی که قبلاً وجود نداشته است.",
+      "body": "حرکت از ۱ به N یعنی تکرار چیزهایی که از قبل جواب داده‌اند؛ اما حرکت از ۰ به ۱ یعنی ساختن چیزی کاملاً نو.",
       "highlight": "جهانی‌سازی (۱ به N) در برابر فناوری (۰ به ۱)",
-      "durationSec": 8
+      "durationSec": 8,
+      "image": "images/_example/scene-01.svg",
+      "imagePrompt": "Editorial flat vector illustration contrasting repeated horizontal gray blocks with a single golden arrow shooting vertically upward, dark navy background, 9:16, no text",
+      "narration": "حرکت از یک به ان یعنی تکرار چیزهایی که از قبل جواب داده‌اند. اما حرکت از صفر به یک، یعنی ساختن چیزی که قبلاً اصلاً وجود نداشته است."
     },
     {
       "type": "quote",
       "tag": "نقل‌قول کتاب",
       "title": "بیل گیتس بعدی سیستم‌عامل نمی‌سازد و لری پیج بعدی موتور جستجو نخواهد ساخت.",
       "body": "اگر از این افراد کپی می‌کنید، یعنی چیزی از آن‌ها یاد نگرفته‌اید.",
-      "durationSec": 8
+      "durationSec": 8,
+      "image": "images/_example/scene-02.svg",
+      "imagePrompt": "Atmospheric minimalist dark studio background with subtle golden geometric rings and soft bokeh lighting, editorial book reel aesthetic, 9:16, no text",
+      "narration": "پیتر تیل می‌گوید: بیل گیتس بعدی سیستم‌عامل نمی‌سازد و لری پیج بعدی موتور جستجو نخواهد ساخت. اگر از آن‌ها کپی می‌کنید، یعنی چیزی از آن‌ها یاد نگرفته‌اید."
     },
     {
       "type": "insight",
@@ -41,13 +51,19 @@
       "title": "پرسش مصاحبه پیتر تیل",
       "body": "چه حقیقت مهمی وجود دارد که افراد بسیار کمی در مورد آن با شما هم‌عقیده‌اند؟",
       "highlight": "پاسخ این سوال، نقطه شروع یک ایده ۰ به ۱ است.",
-      "durationSec": 8
+      "durationSec": 8,
+      "image": "images/_example/scene-03.svg",
+      "imagePrompt": "Minimalist golden compass pointing in an unconventional direction against a deep midnight indigo backdrop, clean editorial illustration, 9:16, no text",
+      "narration": "هر وقت می‌خواهید یک ایده واقعی پیدا کنید، این سوال را از خودتان بپرسید: چه حقیقت مهمی وجود دارد که افراد بسیار کمی با شما در مورد آن هم‌عقیده‌اند؟"
     }
   ],
   "outro": {
     "headline": "به نظر شما کدام ایده امروز هنوز از ۰ به ۱ نرفته؟",
     "cta": "برای فصل بعدی ذخیره و دنبال کنید",
-    "durationSec": 4
+    "durationSec": 5,
+    "image": "images/_example/outro.svg",
+    "imagePrompt": "Minimalist dark golden radial glow frame for book channel outro, calm editorial style, 9:16, no text",
+    "narration": "به نظر شما کدام ایده امروز هنوز از صفر به یک نرفته؟ در کامنت بنویسید و برای فصل بعدی این صفحه را دنبال کنید."
   },
   "narration": "چرا کپی کردن از برندگان، شما را برنده نمی‌کند؟ پیتر تیل در ابتدای کتاب از صفر به یک تفاوت پیشرفت افقی و عمودی را توضیح می‌دهد...",
   "caption": "تفاوت حرکت از ۰ به ۱ با ۱ به N در کتاب «از صفر به یک» نوشته پیتر تیل. #کتابخوانی #از_صفر_به_یک #استارتاپ"
