@@ -17,16 +17,16 @@ Visual assets live at:
 | `voice` | `string` | No | Free `edge-tts` Persian voice: `"fa-IR-FaridNeural"` (default) or `"fa-IR-DilaraNeural"`. |
 | `musicPath` | `string` | No | Optional background music path relative to `public/` (e.g. `music/ambient.mp3`). |
 | `musicVolume` | `number` | No | Background music volume `0.0`–`1.0` (default `0.12`). |
+| `captionStyle` | `object` | No | Optional viral caption styling: `{ wordsPerLine?: number, highlightBg?: string, highlightText?: string }`. Defaults to 4 words/line using `theme.accent` highlight pill. |
 | `hook` | `object` | Yes | `{ headline, subheadline?, durationSec, narration, image, imagePrompt }`. |
 | `scenes` | `array` | Yes | 3 to 7 scenes: `{ type, tag?, title, body, highlight?, durationSec, narration, image, imagePrompt }`. `type` is `"insight"` or `"quote"`. |
 | `outro` | `object` | Yes | `{ headline, cta, durationSec, narration, image, imagePrompt }`. |
 | `narration` | `string` | Yes | Full combined Persian script (for reference/manual recording). |
 | `caption` | `string` | Yes | Instagram post caption + relevant Persian hashtags. |
 
-## Hard Validation Rules
+## How Viral Highlighted Captions Work
 
-1. `fps` must be `30`.
-2. Every slide (`hook`, each `scene`, and `outro`) should include `narration`, `image`, and `imagePrompt`.
-3. `scenes.length` must be between `3` and `7`.
-4. Target total duration: **40–65 seconds** (auto-synced to exact voiceover duration when `edge-tts` is installed).
-5. Keep `headline` under 10 words and scene `body` under 26 words so background visuals stay prominent.
+- You do **not** need to hand-write word timestamps in the source JSON.
+- Simply write natural spoken Persian in each slide's `narration` field.
+- When `scripts/render-reel.mjs` runs with `edge-tts`, it automatically parses word-level timestamps from the generated `.vtt` file into `captions: [{ text, startSec, endSec }]` and renders `<ViralCaptions />` with spring pop + active word highlight.
+- Even if run with `--no-tts`, `<ViralCaptions />` automatically estimates word timings from `narration` so the animated highlight still works.

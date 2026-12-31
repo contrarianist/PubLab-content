@@ -16,7 +16,8 @@ import '@fontsource/vazirmatn/400.css';
 import '@fontsource/vazirmatn/600.css';
 import '@fontsource/vazirmatn/700.css';
 import '@fontsource/vazirmatn/800.css';
-import { ContentScene, ReelData } from '../types';
+import { ViralCaptions } from '../components/ViralCaptions';
+import { CaptionStyle, ContentScene, ReelData } from '../types';
 
 const FONT_FAMILY = "'Vazirmatn', Tahoma, sans-serif";
 
@@ -72,8 +73,8 @@ const KenBurnsBackdrop: React.FC<{
           background: `linear-gradient(
             180deg,
             rgba(7, 11, 20, 0.72) 0%,
-            rgba(7, 11, 20, 0.18) 32%,
-            rgba(7, 11, 20, 0.58) 62%,
+            rgba(7, 11, 20, 0.16) 30%,
+            rgba(7, 11, 20, 0.52) 60%,
             rgba(7, 11, 20, 0.94) 100%
           )`,
         }}
@@ -86,7 +87,8 @@ const SlideContent: React.FC<{
   children: React.ReactNode;
   theme: ReelData['theme'];
   align?: 'bottom' | 'center';
-}> = ({ children, theme, align = 'bottom' }) => {
+  hasCaptions?: boolean;
+}> = ({ children, theme, align = 'bottom', hasCaptions = true }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const entrance = spring({
@@ -94,7 +96,7 @@ const SlideContent: React.FC<{
     fps,
     config: { damping: 18, stiffness: 120 },
   });
-  const translateY = interpolate(entrance, [0, 1], [36, 0]);
+  const translateY = interpolate(entrance, [0, 1], [32, 0]);
   const opacity = interpolate(entrance, [0, 1], [0, 1]);
 
   return (
@@ -104,7 +106,7 @@ const SlideContent: React.FC<{
         fontFamily: FONT_FAMILY,
         direction: 'rtl',
         paddingTop: 220,
-        paddingBottom: 350,
+        paddingBottom: hasCaptions ? 520 : 350,
         paddingRight: 96,
         paddingLeft: 136,
         justifyContent: align === 'bottom' ? 'flex-end' : 'center',
@@ -116,7 +118,7 @@ const SlideContent: React.FC<{
           opacity,
           display: 'flex',
           flexDirection: 'column',
-          gap: 24,
+          gap: 20,
         }}
       >
         {children}
@@ -128,11 +130,13 @@ const SlideContent: React.FC<{
 const SceneSlide: React.FC<{
   scene: ContentScene;
   theme: ReelData['theme'];
+  captionStyle?: CaptionStyle;
   index: number;
   total: number;
   durationInFrames: number;
-}> = ({ scene, theme, index, total, durationInFrames }) => {
+}> = ({ scene, theme, captionStyle, index, total, durationInFrames }) => {
   const isQuote = scene.type === 'quote';
+  const hasCaptions = Boolean(scene.captions?.length || scene.narration);
 
   return (
     <AbsoluteFill>
@@ -144,13 +148,13 @@ const SceneSlide: React.FC<{
         variant={index + 1}
       />
 
-      <SlideContent theme={theme} align="bottom">
+      <SlideContent theme={theme} align="bottom" hasCaptions={hasCaptions}>
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            fontSize: 28,
+            fontSize: 26,
             fontWeight: 700,
           }}
         >
@@ -159,7 +163,7 @@ const SceneSlide: React.FC<{
               backgroundColor: `${theme.accent}26`,
               border: `1.5px solid ${theme.accent}`,
               color: theme.accent,
-              padding: '8px 20px',
+              padding: '7px 18px',
               borderRadius: 999,
             }}
           >
@@ -172,20 +176,20 @@ const SceneSlide: React.FC<{
 
         <div
           style={{
-            backgroundColor: 'rgba(15, 23, 42, 0.78)',
+            backgroundColor: 'rgba(15, 23, 42, 0.72)',
             borderRight: `8px solid ${theme.accent}`,
-            borderRadius: 28,
-            padding: '38px 36px',
+            borderRadius: 24,
+            padding: '28px 32px',
             backdropFilter: 'blur(8px)',
             display: 'flex',
             flexDirection: 'column',
-            gap: 20,
+            gap: 16,
           }}
         >
           <h2
             style={{
               margin: 0,
-              fontSize: isQuote ? 42 : 48,
+              fontSize: isQuote ? 38 : 44,
               lineHeight: 1.45,
               fontWeight: 800,
               color: theme.text,
@@ -194,27 +198,28 @@ const SceneSlide: React.FC<{
             {isQuote ? `«${scene.title}»` : scene.title}
           </h2>
 
-          <p
-            style={{
-              margin: 0,
-              fontSize: 34,
-              lineHeight: 1.7,
-              fontWeight: 400,
-              color: theme.muted,
-            }}
-          >
-            {scene.body}
-          </p>
+          {!hasCaptions ? (
+            <p
+              style={{
+                margin: 0,
+                fontSize: 32,
+                lineHeight: 1.65,
+                fontWeight: 400,
+                color: theme.muted,
+              }}
+            >
+              {scene.body}
+            </p>
+          ) : null}
 
           {scene.highlight ? (
             <div
               style={{
-                marginTop: 4,
-                padding: '14px 20px',
+                padding: '12px 18px',
                 borderRadius: 14,
                 backgroundColor: `${theme.accent}26`,
                 color: theme.accent,
-                fontSize: 30,
+                fontSize: 28,
                 fontWeight: 700,
                 lineHeight: 1.5,
               }}
@@ -224,6 +229,16 @@ const SceneSlide: React.FC<{
           ) : null}
         </div>
       </SlideContent>
+
+      {hasCaptions ? (
+        <ViralCaptions
+          captions={scene.captions}
+          fallbackText={scene.narration}
+          durationInFrames={durationInFrames}
+          theme={theme}
+          captionStyle={captionStyle}
+        />
+      ) : null}
     </AbsoluteFill>
   );
 };
@@ -262,9 +277,12 @@ export const BookReel: React.FC<ReelData> = (data) => {
     data.scenes.some((s) => Boolean(s.audioPath)) ||
     Boolean(data.outro.audioPath);
 
+  const hookHasCaptions = Boolean(data.hook.captions?.length || data.hook.narration);
+  const outroHasCaptions = Boolean(data.outro.captions?.length || data.outro.narration);
+
   return (
     <AbsoluteFill style={{ backgroundColor: data.theme.background, fontFamily: FONT_FAMILY }}>
-      {/* Single-track voiceover fallback (when per-slide audio is not used) */}
+      {/* Single-track voiceover fallback */}
       {!hasPerSlideAudio && data.audioPath ? (
         <Audio src={staticFile(data.audioPath)} />
       ) : null}
@@ -335,11 +353,11 @@ export const BookReel: React.FC<ReelData> = (data) => {
             durationInFrames={hookFrames}
             variant={0}
           />
-          <SlideContent theme={data.theme} align="bottom">
+          <SlideContent theme={data.theme} align="bottom" hasCaptions={hookHasCaptions}>
             <div
               style={{
                 color: data.theme.accent,
-                fontSize: 30,
+                fontSize: 28,
                 fontWeight: 700,
                 textShadow: '0 2px 12px rgba(0,0,0,0.75)',
               }}
@@ -349,7 +367,7 @@ export const BookReel: React.FC<ReelData> = (data) => {
             <h1
               style={{
                 margin: 0,
-                fontSize: 64,
+                fontSize: 58,
                 lineHeight: 1.38,
                 fontWeight: 800,
                 color: data.theme.text,
@@ -358,11 +376,11 @@ export const BookReel: React.FC<ReelData> = (data) => {
             >
               {data.hook.headline}
             </h1>
-            {data.hook.subheadline ? (
+            {data.hook.subheadline && !hookHasCaptions ? (
               <p
                 style={{
                   margin: 0,
-                  fontSize: 36,
+                  fontSize: 34,
                   lineHeight: 1.6,
                   color: data.theme.muted,
                   textShadow: '0 2px 14px rgba(0,0,0,0.8)',
@@ -372,6 +390,15 @@ export const BookReel: React.FC<ReelData> = (data) => {
               </p>
             ) : null}
           </SlideContent>
+          {hookHasCaptions ? (
+            <ViralCaptions
+              captions={data.hook.captions}
+              fallbackText={data.hook.narration}
+              durationInFrames={hookFrames}
+              theme={data.theme}
+              captionStyle={data.captionStyle}
+            />
+          ) : null}
         </AbsoluteFill>
       </Sequence>
 
@@ -381,6 +408,7 @@ export const BookReel: React.FC<ReelData> = (data) => {
           <SceneSlide
             scene={scene}
             theme={data.theme}
+            captionStyle={data.captionStyle}
             index={idx}
             total={data.scenes.length}
             durationInFrames={duration}
@@ -398,23 +426,23 @@ export const BookReel: React.FC<ReelData> = (data) => {
             durationInFrames={outroFrames}
             variant={sceneRanges.length + 1}
           />
-          <SlideContent theme={data.theme} align="center">
+          <SlideContent theme={data.theme} align="center" hasCaptions={outroHasCaptions}>
             <div
               style={{
                 backgroundColor: 'rgba(15, 23, 42, 0.82)',
                 borderRadius: 32,
-                padding: '52px 42px',
+                padding: '44px 38px',
                 textAlign: 'center',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: 28,
+                gap: 24,
                 border: `1.5px solid ${data.theme.accent}55`,
               }}
             >
               <h2
                 style={{
                   margin: 0,
-                  fontSize: 50,
+                  fontSize: 46,
                   lineHeight: 1.45,
                   fontWeight: 800,
                   color: data.theme.text,
@@ -424,11 +452,11 @@ export const BookReel: React.FC<ReelData> = (data) => {
               </h2>
               <div
                 style={{
-                  padding: '22px 32px',
+                  padding: '20px 28px',
                   borderRadius: 20,
                   backgroundColor: data.theme.accent,
                   color: data.theme.background,
-                  fontSize: 34,
+                  fontSize: 32,
                   fontWeight: 800,
                 }}
               >
@@ -436,6 +464,15 @@ export const BookReel: React.FC<ReelData> = (data) => {
               </div>
             </div>
           </SlideContent>
+          {outroHasCaptions ? (
+            <ViralCaptions
+              captions={data.outro.captions}
+              fallbackText={data.outro.narration}
+              durationInFrames={outroFrames}
+              theme={data.theme}
+              captionStyle={data.captionStyle}
+            />
+          ) : null}
         </AbsoluteFill>
       </Sequence>
     </AbsoluteFill>

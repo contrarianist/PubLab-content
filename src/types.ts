@@ -13,12 +13,25 @@ export interface ReelTheme {
   muted: string;
 }
 
+export interface CaptionWord {
+  text: string;
+  startSec: number;
+  endSec: number;
+}
+
+export interface CaptionStyle {
+  wordsPerLine?: number;
+  highlightBg?: string;
+  highlightText?: string;
+}
+
 export interface HookSlide {
   headline: string;
   subheadline?: string;
   durationSec: number;
   narration?: string;
   audioPath?: string;
+  captions?: CaptionWord[];
   image?: string;
   imagePrompt?: string;
 }
@@ -32,6 +45,7 @@ export interface ContentScene {
   durationSec: number;
   narration?: string;
   audioPath?: string;
+  captions?: CaptionWord[];
   image?: string;
   imagePrompt?: string;
 }
@@ -42,6 +56,7 @@ export interface OutroSlide {
   durationSec: number;
   narration?: string;
   audioPath?: string;
+  captions?: CaptionWord[];
   image?: string;
   imagePrompt?: string;
 }
@@ -54,6 +69,7 @@ export interface ReelData {
   voice?: string;
   musicPath?: string;
   musicVolume?: number;
+  captionStyle?: CaptionStyle;
   hook: HookSlide;
   scenes: ContentScene[];
   outro: OutroSlide;
