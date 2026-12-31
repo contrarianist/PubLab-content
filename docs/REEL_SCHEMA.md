@@ -3,7 +3,8 @@
 Every chapter reel lives at:
 `data/<book-slug>/<chapter-slug>.json`
 
-Example: `data/zero-to-one/02-1-the-challenge-of-the-future.json`
+Visual assets live at:
+`public/images/<book-slug>/<chapter-slug>/`
 
 ## Schema Specification
 
@@ -13,19 +14,19 @@ Example: `data/zero-to-one/02-1-the-challenge-of-the-future.json`
 | `book` | `object` | Yes | `{ title, author, chapterLabel, chapterTitle }` in Persian. |
 | `theme` | `object` | Yes | `{ background, surface, accent, text, muted }` hex colors. |
 | `fps` | `number` | Yes | Must be `30`. |
-| `hook` | `object` | Yes | Opening 3–4s hook: `{ headline, subheadline?, durationSec }`. |
-| `scenes` | `array` | Yes | 3 to 7 content scenes. Each item: `{ type, tag?, title, body, highlight?, durationSec }`. `type` is `"insight"` or `"quote"`. |
-| `outro` | `object` | Yes | Closing CTA: `{ headline, cta, durationSec }`. |
-| `narration` | `string` | Yes | Full Persian voiceover script (for TTS or human recording). |
+| `voice` | `string` | No | Free `edge-tts` Persian voice: `"fa-IR-FaridNeural"` (default) or `"fa-IR-DilaraNeural"`. |
+| `musicPath` | `string` | No | Optional background music path relative to `public/` (e.g. `music/ambient.mp3`). |
+| `musicVolume` | `number` | No | Background music volume `0.0`–`1.0` (default `0.12`). |
+| `hook` | `object` | Yes | `{ headline, subheadline?, durationSec, narration, image, imagePrompt }`. |
+| `scenes` | `array` | Yes | 3 to 7 scenes: `{ type, tag?, title, body, highlight?, durationSec, narration, image, imagePrompt }`. `type` is `"insight"` or `"quote"`. |
+| `outro` | `object` | Yes | `{ headline, cta, durationSec, narration, image, imagePrompt }`. |
+| `narration` | `string` | Yes | Full combined Persian script (for reference/manual recording). |
 | `caption` | `string` | Yes | Instagram post caption + relevant Persian hashtags. |
-| `audioPath` | `string` | No | Optional path relative to `public/` (e.g. `audio/zero-to-one/ch01.mp3`). |
 
 ## Hard Validation Rules
 
 1. `fps` must be `30`.
-2. `hook.durationSec` must be between `2.5` and `5`.
+2. Every slide (`hook`, each `scene`, and `outro`) should include `narration`, `image`, and `imagePrompt`.
 3. `scenes.length` must be between `3` and `7`.
-4. Each scene `durationSec` must be between `4` and `12`.
-5. `outro.durationSec` must be between `3` and `6`.
-6. Total duration (`hook + sum(scenes) + outro`) must be between `25` and `75` seconds (target: **45–60s**).
-7. Keep `headline` under 10 words and scene `body` under 28 words so text stays large, readable, and uncrowded on mobile screens.
+4. Target total duration: **40–65 seconds** (auto-synced to exact voiceover duration when `edge-tts` is installed).
+5. Keep `headline` under 10 words and scene `body` under 26 words so background visuals stay prominent.

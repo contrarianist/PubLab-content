@@ -17,6 +17,10 @@ export interface HookSlide {
   headline: string;
   subheadline?: string;
   durationSec: number;
+  narration?: string;
+  audioPath?: string;
+  image?: string;
+  imagePrompt?: string;
 }
 
 export interface ContentScene {
@@ -26,12 +30,20 @@ export interface ContentScene {
   body: string;
   highlight?: string;
   durationSec: number;
+  narration?: string;
+  audioPath?: string;
+  image?: string;
+  imagePrompt?: string;
 }
 
 export interface OutroSlide {
   headline: string;
   cta: string;
   durationSec: number;
+  narration?: string;
+  audioPath?: string;
+  image?: string;
+  imagePrompt?: string;
 }
 
 export interface ReelData {
@@ -39,6 +51,9 @@ export interface ReelData {
   book: BookMeta;
   theme: ReelTheme;
   fps: number;
+  voice?: string;
+  musicPath?: string;
+  musicVolume?: number;
   hook: HookSlide;
   scenes: ContentScene[];
   outro: OutroSlide;

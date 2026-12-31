@@ -20,23 +20,26 @@ There are three repositories in this ecosystem:
 - **NEVER** commit directly to `aref-asadi/PubLab-content`.
 - **ALWAYS** create a descriptive feature branch in `contrarianist/PubLab-content` (e.g., `content/<book-slug>-ch<nn>` or `feat/<feature-name>`).
 - Commit your changes to that branch in the fork.
-- Merge the branch into `contrarianist/PubLab-content:main` (or open & merge a fork PR if required).
-- Open a Pull Request from `contrarianist/PubLab-content:main` (or the feature branch, if requested) targeting `aref-asadi/PubLab-content:main` with a clear Persian/English summary of the chapter/changes.
+- Merge the branch into `contrarianist/PubLab-content:main`.
+- Open a Pull Request from `contrarianist/PubLab-content:main` targeting `aref-asadi/PubLab-content:main` with a clear Persian/English summary of the chapter/changes.
 
 ---
 
-## 2. Security & Skill Policy (Strict)
+## 2. Zero-API, Agent-Native Production Policy (Strict)
 
-- **Zero unverified third-party skills or opaque shell scripts.**
-- Only use first-party official skills listed in `.agents/skills/OFFICIAL_SKILLS.md` (specifically `remotion-dev/skills` and official `@remotion/*` packages) and the pure-Markdown internal skill `.agents/skills/persian-book-reels/SKILL.md`.
-- Do NOT execute `curl | bash` or install random community wrappers for FFmpeg/Whisper. Remotion manages FFmpeg and `@remotion/captions` officially.
+- **NO paid external APIs or API keys.** Do NOT require OpenAI, ElevenLabs, or Gemini API keys inside repository scripts.
+- **Visuals (Agent-Generated):** Every slide (`hook`, each `scene`, and `outro`) MUST include a visual (`image` path under `public/images/<book-slug>/<chapter-slug>/`) AND an `imagePrompt`.
+  - **If you only have text/GitHub MCP tools:** Create clean, bespoke, high-contrast **editorial SVG illustrations** (`hook.svg`, `scene-01.svg`, ..., `outro.svg`) and commit them directly to `public/images/<book-slug>/<chapter-slug>/` alongside the JSON so the user gets immediate visuals with zero extra steps.
+  - **If you have a built-in image generation tool (e.g., Nano Banana / Imagen / DALL-E):** You may ALSO generate raster 9:16 images directly in chat for the user to drop into `public/images/<book-slug>/<chapter-slug>/` (matching the exact filenames in JSON).
+- **Voiceover (Zero-API):** Write natural spoken Persian `narration` inside EVERY slide (`hook`, each `scene`, and `outro`). `scripts/render-reel.mjs` automatically synthesizes Persian neural voiceover locally using free `edge-tts` (`fa-IR-FaridNeural` or `fa-IR-DilaraNeural`) with zero API keys, and automatically syncs each slide's `durationSec` to the exact audio length.
+- **Security:** Only use official first-party skills listed in `.agents/skills/OFFICIAL_SKILLS.md` and `.agents/skills/persian-book-reels/SKILL.md`. Never install unverified third-party shell-script skills.
 
 ---
 
 ## 3. Required Reading Before Generating Content
 
-Before generating any chapter reel JSON, read:
-1. `.agents/skills/persian-book-reels/SKILL.md` — Editorial, RTL Persian, hook, pacing, and glossary rules.
+Before generating any chapter reel, read:
+1. `.agents/skills/persian-book-reels/SKILL.md` — Editorial, RTL Persian, visual direction, hook, pacing, and glossary rules.
 2. `docs/REEL_SCHEMA.md` — Exact JSON schema and validation constraints.
 3. From `contrarianist/md-book`:
    - `workspace/<book-slug>/00-meta.md`
@@ -47,36 +50,35 @@ Before generating any chapter reel JSON, read:
 
 ## 4. Dual Execution Mode (CLI vs. No-CLI)
 
-Determine your environment capabilities and follow the matching mode:
-
-### Mode A: You HAVE CLI / Terminal Access (e.g., Claude Code, Gemini CLI, Codex, local agent)
-1. Generate and save `data/<book-slug>/<chapter-slug>.json` following `docs/REEL_SCHEMA.md`.
-2. Ensure dependencies are installed (`npm install` if `node_modules` is missing).
+### Mode A: You HAVE CLI / Terminal Access
+1. Generate `data/<book-slug>/<chapter-slug>.json` and scene visuals in `public/images/<book-slug>/<chapter-slug>/`.
+2. Ensure dependencies are installed (`npm install`, and `pip install edge-tts` if available for free local voiceover).
 3. Run the single unified render command:
    ```bash
    npm run render -- data/<book-slug>/<chapter-slug>.json
    ```
-4. Verify the output MP4 exists at `out/<book-slug>/<chapter-slug>.mp4` (do NOT commit large `.mp4` files to Git; `out/` is gitignored).
-5. Commit the JSON (and any template updates if requested) to the fork, merge to fork `main`, and open the PR to `aref-asadi/PubLab-content:main`.
-6. Provide the user with the downloadable MP4 file / artifact path and the PR link.
+4. Verify `out/<book-slug>/<chapter-slug>.mp4` exists (never commit `.mp4` or generated `public/audio/` binaries unless explicitly requested).
+5. Commit the JSON + SVG visuals to the fork, merge to fork `main`, and open the PR to `aref-asadi/PubLab-content:main`.
+6. Deliver the MP4 and PR link to the user.
 
-### Mode B: You Do NOT Have CLI Access (e.g., Chat + GitHub MCP only)
-1. Read the source chapter files from `contrarianist/md-book` via GitHub MCP.
-2. Generate `data/<book-slug>/<chapter-slug>.json` strictly matching `docs/REEL_SCHEMA.md`.
-3. Commit the JSON file to a branch in `contrarianist/PubLab-content`, merge to `contrarianist/PubLab-content:main`, and open a Pull Request to `aref-asadi/PubLab-content:main`.
-4. **Do NOT ask the user to run multiple manual scripts.** Give the user the exact single-step copy-paste command to run in VS Code:
+### Mode B: You Do NOT Have CLI Access (Chat + GitHub MCP only)
+1. Read source chapter files from `contrarianist/md-book` via GitHub MCP.
+2. Generate `data/<book-slug>/<chapter-slug>.json` AND bespoke editorial SVG visuals in `public/images/<book-slug>/<chapter-slug>/` (plus optional raster images via your built-in image tool if requested).
+3. Commit to a branch in `contrarianist/PubLab-content`, merge to fork `main`, and open a PR to `aref-asadi/PubLab-content:main`.
+4. Give the user the exact single-step render command for VS Code:
    ```bash
    git pull
    npm run render -- data/<book-slug>/<chapter-slug>.json
    ```
-   and include the PR link.
+   along with the PR link.
 
 ---
 
 ## 5. Quality Checklist Before Opening a PR
 
 - [ ] JSON validates cleanly against `src/types.ts` and `docs/REEL_SCHEMA.md`.
+- [ ] Every slide (`hook`, `scenes[]`, `outro`) has its own spoken Persian `narration`, `image`, and `imagePrompt`.
+- [ ] All SVG visuals committed to `public/images/<book-slug>/<chapter-slug>/` use `viewBox="0 0 1080 1920"` and match the book's theme palette.
 - [ ] All Persian terms match `glossary.md` of the source book.
-- [ ] Hook is punchy, under 12 words, and readable within 3 seconds.
-- [ ] Total duration is between 35 and 65 seconds (ideal: 45–60s).
-- [ ] No binary video outputs (`out/*.mp4`) are staged or committed.
+- [ ] Hook is punchy, under 10 words, and readable within 3 seconds.
+- [ ] No binary video outputs (`out/*.mp4`) are committed.
